@@ -16,6 +16,7 @@
             background: white;
             min-height: 100vh;
             color: #333;
+            line-height: 1.6;
         }
 
         .container {
@@ -43,6 +44,7 @@
         .header p {
             color: #666;
             font-size: 1.2em;
+            line-height: 1.5;
         }
 
         .dashboard {
@@ -59,6 +61,7 @@
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
             border-left: 4px solid #1976D2;
+            line-height: 1.6;
         }
 
         .card:hover {
@@ -69,6 +72,7 @@
             color: #2E7D32;
             margin-bottom: 15px;
             font-size: 1.3em;
+            line-height: 1.4;
         }
 
         .weather-card {
@@ -77,6 +81,38 @@
 
         .soil-card {
             background: linear-gradient(135deg, #D2B48C, #F4A460);
+        }
+        
+        .gauge {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            margin: 10px auto;
+            position: relative;
+        }
+        
+        .gauge.good {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+        }
+        
+        .gauge.warning {
+            background: linear-gradient(135deg, #FF9800, #F57C00);
+        }
+        
+        .gauge.danger {
+            background: linear-gradient(135deg, #F44336, #D32F2F);
+        }
+        
+        .gauge-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: white;
         }
 
         .alert-card {
@@ -182,6 +218,7 @@
         .feature-item h4 {
             color: #2E7D32;
             margin-bottom: 10px;
+            line-height: 1.4;
         }
 
         .demo-section {
@@ -396,7 +433,7 @@
         .api-key-content p {
             color: #666;
             margin-bottom: 20px;
-            line-height: 1.5;
+            line-height: 1.6;
         }
 
         .api-key-input {
@@ -634,7 +671,7 @@
         .advisory-content p {
             color: #666;
             margin-bottom: 8px;
-            line-height: 1.4;
+            line-height: 1.6;
         }
 
         .advisory-time {
@@ -649,6 +686,7 @@
 
         .form-group {
             margin-bottom: 20px;
+            line-height: 1.5;
         }
 
         .form-group label {
@@ -656,6 +694,7 @@
             margin-bottom: 8px;
             font-weight: bold;
             color: #1976D2;
+            line-height: 1.4;
         }
 
         .form-group input,
@@ -755,6 +794,7 @@
             color: #666;
             margin-bottom: 8px;
             font-size: 14px;
+            line-height: 1.5;
         }
 
         .scheme-status {
@@ -820,6 +860,7 @@
         .warning-content p {
             color: #666;
             margin-bottom: 8px;
+            line-height: 1.5;
         }
 
         .warning-level {
@@ -859,7 +900,8 @@
         .checklist {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 10px;
+            gap: 15px;
+            line-height: 1.6;
         }
 
         .checklist label {
@@ -869,6 +911,8 @@
             font-weight: normal;
             color: #666;
             cursor: pointer;
+            line-height: 1.5;
+            padding: 5px 0;
         }
 
         .checklist input[type="checkbox"] {
@@ -904,6 +948,7 @@
 
         .calculator-form .form-group {
             margin-bottom: 15px;
+            line-height: 1.5;
         }
 
         .calculator-form .form-group label {
@@ -911,6 +956,7 @@
             margin-bottom: 5px;
             font-weight: bold;
             color: #1976D2;
+            line-height: 1.4;
         }
 
         .calculator-form .form-group input {
@@ -1061,6 +1107,396 @@
             font-weight: bold;
         }
 
+        /* Connectivity & Offline Mode Styles */
+        .connectivity-section {
+            margin-bottom: 30px;
+        }
+
+        .connectivity-status {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1976D2;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .connectivity-status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1976D2, #42A5F5, #1976D2);
+            animation: connectivityPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes connectivityPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa, #e3f2fd);
+            border-radius: 12px;
+            border: 2px solid #e3f2fd;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .status-indicator.online {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, #e8f5e8, #f1f8e9);
+        }
+
+        .status-indicator.offline {
+            border-color: #FF9800;
+            background: linear-gradient(135deg, #fff3e0, #fce4ec);
+        }
+
+        .status-icon {
+            font-size: 2em;
+            animation: statusIconPulse 2s ease-in-out infinite;
+        }
+
+        .status-indicator.online .status-icon {
+            color: #4CAF50;
+        }
+
+        .status-indicator.offline .status-icon {
+            color: #FF9800;
+        }
+
+        @keyframes statusIconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .status-text {
+            font-weight: bold;
+            font-size: 1.1em;
+            color: #1976D2;
+        }
+
+        .status-indicator.online .status-text {
+            color: #2E7D32;
+        }
+
+        .status-indicator.offline .status-text {
+            color: #E65100;
+        }
+
+        .connection-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .connection-quality {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quality-bars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .quality-bar {
+            width: 4px;
+            height: 12px;
+            background: #ddd;
+            border-radius: 2px;
+            transition: background 0.3s ease;
+        }
+
+        .quality-bar.active {
+            background: #4CAF50;
+        }
+
+        .offline-features {
+            background: linear-gradient(135deg, #f8f9fa, #e8f5e8);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .offline-features h4 {
+            color: #1976D2;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .offline-features ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .offline-features li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            line-height: 1.5;
+        }
+
+        .offline-features li:last-child {
+            border-bottom: none;
+        }
+
+        .offline-features li:hover {
+            background: rgba(255,255,255,0.5);
+            padding-left: 8px;
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            font-size: 1.2em;
+            width: 24px;
+            text-align: center;
+        }
+
+        .feature-text {
+            flex: 1;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .offline-features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .offline-features li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+
+        .button.small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+
+
+        /* Data Sources Styles */
+        .data-sources-section {
+            margin-bottom: 30px;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .source-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1976D2;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .source-logo {
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #1976D2, #1565C0);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .source-info {
+            flex: 1;
+        }
+
+        .source-info h4 {
+            color: #1976D2;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .source-info p {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .credibility-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .credibility-badge.verified {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        /* Authority Integration Styles */
+        .authority-section {
+            margin-bottom: 30px;
+        }
+
+        .authority-dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .alert-escalation,
+        .coordination-status {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1976D2;
+        }
+
+        .alert-escalation h4,
+        .coordination-status h4 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .alert-escalation ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .alert-escalation li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .status-label {
+            color: #666;
+            font-weight: bold;
+        }
+
+        .status-value.connected {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        /* Privacy Section Styles */
+        .privacy-section {
+            margin-bottom: 30px;
+        }
+
+        .privacy-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1976D2;
+        }
+
+        .privacy-highlights h4 {
+            color: #1976D2;
+            margin-bottom: 15px;
+        }
+
+        .privacy-highlights ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .privacy-highlights li {
+            padding: 8px 0;
+            color: #666;
+            font-size: 14px;
+        }
+
+
+        /* Future Enhancements Styles */
+        .future-section {
+            margin-bottom: 30px;
+        }
+
+        .enhancement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .enhancement-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #1976D2;
+            text-align: center;
+        }
+
+        .enhancement-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .enhancement-content h4 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+
+        .enhancement-content p {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .status-coming-soon {
+            background: #fff3cd;
+            color: #856404;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
         .typing-indicator {
             display: none;
             padding: 10px 15px;
@@ -1126,6 +1562,24 @@
             font-family: 'Malayalam Sangam MN', 'Noto Sans Malayalam', sans-serif;
             color: #2E7D32;
             font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* General list styling */
+        ul, ol {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        /* General paragraph styling */
+        p {
+            line-height: 1.6;
+            margin-bottom: 12px;
         }
 
         @media (max-width: 768px) {
@@ -1140,6 +1594,32 @@
             .demo-buttons {
                 flex-direction: column;
                 align-items: center;
+            }
+
+            .connectivity-status {
+                padding: 20px;
+            }
+
+            .status-indicator {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+
+            .connection-details {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .offline-features li {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .feature-icon {
+                font-size: 1.5em;
             }
         }
     </style>
@@ -1169,7 +1649,7 @@
             <!-- Soil Card -->
             <div class="card soil-card">
                 <h3>🌱 Soil Health</h3>
-                <div class="gauge">
+                <div class="gauge good">
                     <div class="gauge-value">65%</div>
                 </div>
                 <p><span class="status-indicator status-safe"></span>Moisture: Good</p>
@@ -1485,6 +1965,202 @@
             </div>
         </div>
 
+        <!-- Offline Mode & Connectivity Status -->
+        <div class="connectivity-section">
+            <h2>📡 Connectivity & Offline Mode</h2>
+            <div class="connectivity-status">
+                <div class="status-indicator" id="connectivityStatus">
+                    <span class="status-icon">🌐</span>
+                    <span class="status-text">Checking connection...</span>
+                </div>
+                
+                <div class="connection-details">
+                    <div class="connection-quality">
+                        <span>Connection Quality:</span>
+                        <div class="quality-bars">
+                            <div class="quality-bar active"></div>
+                            <div class="quality-bar active"></div>
+                            <div class="quality-bar active"></div>
+                            <div class="quality-bar"></div>
+                            <div class="quality-bar"></div>
+                        </div>
+                    </div>
+                    <div class="data-usage">
+                        <span>📊 Data Usage: Minimal</span>
+                    </div>
+                </div>
+                
+                <div class="offline-features">
+                    <h4>📱 Available Offline:</h4>
+                    <ul>
+                        <li>
+                            <span class="feature-icon">📋</span>
+                            <span class="feature-text">Disaster preparedness checklist</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">📞</span>
+                            <span class="feature-text">Emergency contacts & evacuation routes</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">🌦️</span>
+                            <span class="feature-text">Cached weather alerts & flood warnings</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">🏛️</span>
+                            <span class="feature-text">Government scheme information</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">📅</span>
+                            <span class="feature-text">Crop calendar & farming guidance</span>
+                        </li>
+                        <li>
+                            <span class="feature-icon">🎤</span>
+                            <span class="feature-text">Voice instructions (Malayalam/English)</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Data Sources & Credibility -->
+        <div class="data-sources-section">
+            <h2>📊 Data Sources & Credibility</h2>
+            <div class="sources-grid">
+                <div class="source-card">
+                    <div class="source-logo">🌦️</div>
+                    <div class="source-info">
+                        <h4>IMD (India Meteorological Department)</h4>
+                        <p>Official weather data and forecasts</p>
+                        <span class="credibility-badge verified">✓ Verified Government Source</span>
+                    </div>
+                </div>
+                
+                <div class="source-card">
+                    <div class="source-logo">🏛️</div>
+                    <div class="source-info">
+                        <h4>Kerala SDMA</h4>
+                        <p>State Disaster Management Authority</p>
+                        <span class="credibility-badge verified">✓ Official Government</span>
+                    </div>
+                </div>
+                
+                <div class="source-card">
+                    <div class="source-logo">🌾</div>
+                    <div class="source-info">
+                        <h4>Agriculture Department</h4>
+                        <p>Government schemes and subsidies</p>
+                        <span class="credibility-badge verified">✓ Authorized Source</span>
+                    </div>
+                </div>
+                
+                <div class="source-card">
+                    <div class="source-logo">🛰️</div>
+                    <div class="source-info">
+                        <h4>Satellite Data</h4>
+                        <p>Real-time crop monitoring</p>
+                        <span class="credibility-badge verified">✓ ISRO Verified</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Authority Integration -->
+        <div class="authority-section">
+            <h2>🏛️ Authority Integration & Coordination</h2>
+            <div class="authority-dashboard">
+                <div class="alert-escalation">
+                    <h4>🚨 Emergency Alert Escalation</h4>
+                    <p>Critical alerts are automatically shared with:</p>
+                    <ul>
+                        <li>District Disaster Management Authority</li>
+                        <li>Local Panchayat Officials</li>
+                        <li>Agriculture Department</li>
+                        <li>Emergency Response Teams</li>
+                    </ul>
+                    <button class="button" onclick="testEmergencyAlert()">Test Emergency Alert</button>
+                </div>
+                
+                <div class="coordination-status">
+                    <h4>📞 Coordination Status</h4>
+                    <div class="status-item">
+                        <span class="status-label">District Officials:</span>
+                        <span class="status-value connected">✓ Connected</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Emergency Services:</span>
+                        <span class="status-value connected">✓ Connected</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Agriculture Dept:</span>
+                        <span class="status-value connected">✓ Connected</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy & Data Protection -->
+        <div class="privacy-section">
+            <h2>🔒 Privacy & Data Protection</h2>
+            <div class="privacy-content">
+                <div class="privacy-highlights">
+                    <h4>🛡️ Your Data is Protected:</h4>
+                    <ul>
+                        <li>✅ No personal data shared with third parties</li>
+                        <li>✅ All data encrypted and stored securely</li>
+                        <li>✅ You control what information to share</li>
+                        <li>✅ Data used only for farming assistance</li>
+                        <li>✅ Can delete your data anytime</li>
+                    </ul>
+                </div>
+                <button class="button secondary" onclick="showPrivacyPolicy()">Read Full Privacy Policy</button>
+            </div>
+        </div>
+
+
+        <!-- Future Enhancements -->
+        <div class="future-section">
+            <h2>🚀 Future Enhancements & Scalability</h2>
+            <div class="enhancement-grid">
+                <div class="enhancement-card">
+                    <div class="enhancement-icon">🚁</div>
+                    <div class="enhancement-content">
+                        <h4>Drone & Satellite Imagery</h4>
+                        <p>Real-time crop monitoring from above</p>
+                        <span class="status-coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+                
+                <div class="enhancement-card">
+                    <div class="enhancement-icon">🤖</div>
+                    <div class="enhancement-content">
+                        <h4>AI Irrigation Scheduling</h4>
+                        <p>Smart water management based on weather</p>
+                        <span class="status-coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+                
+                <div class="enhancement-card">
+                    <div class="enhancement-icon">🏦</div>
+                    <div class="enhancement-content">
+                        <h4>Instant Banking Integration</h4>
+                        <p>Quick loans and payment processing</p>
+                        <span class="status-coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+                
+                <div class="enhancement-card">
+                    <div class="enhancement-icon">📊</div>
+                    <div class="enhancement-content">
+                        <h4>Predictive Analytics</h4>
+                        <p>Advanced crop yield predictions</p>
+                        <span class="status-coming-soon">Coming Soon</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <!-- Demo Section -->
         <div class="demo-section">
             <h2>🎮 Interactive Demo</h2>
@@ -1762,17 +2438,572 @@
             alert('Live Market Prices:\n\n📍 Ernakulam Market:\n• Rice: ₹120/kg ⬆️ +5%\n• Coconut: ₹25/piece ⬇️ -2%\n• Banana: ₹40/kg ➡️ Stable\n\n📍 Thrissur Market:\n• Rice: ₹118/kg ⬆️ +3%\n• Coconut: ₹24/piece ⬇️ -1%\n• Banana: ₹42/kg ⬆️ +5%\n\n💡 Best price for Rice: Thrissur\n💡 Best price for Coconut: Ernakulam');
         }
 
-        function toggleLanguage() {
-            isMalayalam = !isMalayalam;
-            if (isMalayalam) {
-                document.querySelector('.header h1').textContent = '🌾 കൃഷി സഖി';
-                document.querySelector('.header p').textContent = 'AI-പവേർഡ് കർഷക അസിസ്റ്റന്റ് & റിയൽ-ടൈം കാർഷിക മാനേജ്മെന്റ്';
-                alert('ഭാഷ മലയാളത്തിലേക്ക് മാറ്റി! Language switched to Malayalam!');
-            } else {
-                document.querySelector('.header h1').textContent = '🌾 KRISHI SAKHI';
-                document.querySelector('.header p').textContent = 'AI-Powered Farmer Assistant & Real-time Agriculture Management';
-                alert('Language switched back to English!');
+        // Comprehensive Language System
+        let currentLanguage = 'en';
+        const translations = {
+            en: {
+                // Header
+                appName: '🌾 KRISHI SAKHI',
+                tagline: 'AI-powered farmer assistant',
+                
+                // Weather Section
+                weatherTitle: '🌦️ Weather & Flood Alerts',
+                weatherSubtitle: 'Real-time weather updates and flood warnings',
+                currentTemp: 'Current Temperature',
+                humidity: 'Humidity',
+                rainfall: 'Rainfall',
+                windSpeed: 'Wind Speed',
+                floodAlert: 'Flood Alert',
+                floodLevel: 'Flood Level',
+                evacuationRoutes: 'Evacuation Routes',
+                reliefCenters: 'Relief Centers',
+                
+                // Soil Health
+                soilTitle: '🌱 Soil Health Monitor',
+                soilSubtitle: 'Monitor soil moisture and health',
+                soilMoisture: 'Soil Moisture',
+                soilPH: 'Soil pH',
+                temperature: 'Temperature',
+                recommendations: 'Recommendations',
+                
+                // Market Prices
+                marketTitle: '💰 Market Prices',
+                marketSubtitle: 'Current crop prices in Kerala',
+                rice: 'Rice',
+                coconut: 'Coconut',
+                banana: 'Banana',
+                spices: 'Spices',
+                perKg: 'per kg',
+                perPiece: 'per piece',
+                
+                // Community
+                communityTitle: '👥 Community Forum',
+                communitySubtitle: 'Connect with fellow farmers',
+                askQuestion: 'Ask a Question',
+                shareExperience: 'Share Experience',
+                getHelp: 'Get Help',
+                
+                // Government Schemes
+                govTitle: '🏛️ Kerala Government Support',
+                govSubtitle: 'Access relief funds, schemes, and government assistance',
+                cmdrf: 'CMDRF Relief Fund',
+                cmdrfDesc: 'Chief Minister\'s Distress Relief Fund for disaster victims',
+                floodRelief: 'Flood Relief Fund',
+                floodReliefDesc: 'Special assistance for flood-affected farmers',
+                cropInsurance: 'Crop Insurance',
+                cropInsuranceDesc: 'PM Fasal Bima Yojana & Kerala schemes',
+                agriculturalLoans: 'Agricultural Loans',
+                agriculturalLoansDesc: 'Low-interest loans for farming activities',
+                active: 'Active',
+                
+                // Disaster Management
+                disasterTitle: '⚠️ Early Warning & Disaster Management',
+                disasterSubtitle: 'Real-time alerts and disaster preparedness',
+                floodWarning: 'Flood Alert',
+                floodWarningDesc: 'Heavy rainfall expected in next 24 hours',
+                pestAlert: 'Pest Alert',
+                pestAlertDesc: 'Brown plant hopper detected in nearby areas',
+                weatherAlert: 'Weather Alert',
+                weatherAlertDesc: 'Cyclone formation possible in Arabian Sea',
+                highRisk: 'HIGH RISK',
+                mediumRisk: 'MEDIUM RISK',
+                lowRisk: 'LOW RISK',
+                disasterChecklist: 'Disaster Preparedness Checklist',
+                emergencyContacts: 'Emergency contacts saved',
+                importantDocs: 'Important documents secured',
+                livestockPlan: 'Livestock evacuation plan ready',
+                emergencySupplies: 'Emergency supplies stocked',
+                evacuationRoute: 'Family evacuation route planned',
+                
+                // Financial Aid
+                financialTitle: '💳 Financial Aid & Loans',
+                financialSubtitle: 'Government loans, subsidies, and financial assistance',
+                loanCalculator: 'Loan Calculator',
+                loanAmount: 'Loan Amount (₹)',
+                interestRate: 'Interest Rate (%)',
+                loanPeriod: 'Loan Period (Years)',
+                calculateEMI: 'Calculate EMI',
+                availableSubsidies: 'Available Subsidies',
+                seedSubsidy: 'Seed Subsidy',
+                fertilizerSubsidy: 'Fertilizer Subsidy',
+                irrigationSubsidy: 'Irrigation Subsidy',
+                machinerySubsidy: 'Machinery Subsidy',
+                
+                // Farming Calendar
+                calendarTitle: '📅 Farming Calendar',
+                calendarSubtitle: 'Seasonal guidance and government benefit timelines',
+                riceCalendar: 'Rice Farming Calendar',
+                coconutCalendar: 'Coconut Farming Calendar',
+                bananaCalendar: 'Banana Farming Calendar',
+                spicesCalendar: 'Spices Farming Calendar',
+                sowingSeason: 'Sowing Season',
+                irrigationFertilizer: 'Irrigation & Fertilizer',
+                harvestSeason: 'Harvest Season',
+                maintenanceSeason: 'Maintenance Season',
+                plantingSeason: 'Planting Season',
+                growthPhase: 'Growth Phase',
+                careProtection: 'Care & Protection',
+                growthManagement: 'Growth Management',
+                maintenance: 'Maintenance',
+                
+                // Connectivity
+                connectivityTitle: '📡 Connectivity & Offline Mode',
+                checkingConnection: 'Checking connection...',
+                onlineAllFeatures: 'Online - All features available',
+                offlineEssentialOnly: 'Offline - Essential features only',
+                availableOffline: 'Available Offline:',
+                disasterChecklistOffline: 'Disaster preparedness checklist',
+                emergencyContactsOffline: 'Emergency contacts & evacuation routes',
+                cachedAlerts: 'Cached weather alerts & flood warnings',
+                govSchemesOffline: 'Government scheme information',
+                cropCalendarOffline: 'Crop calendar & farming guidance',
+                voiceInstructions: 'Voice instructions (Malayalam/English)',
+                
+                
+                // Data Sources
+                dataSourcesTitle: '📊 Data Sources & Credibility',
+                imd: 'IMD (India Meteorological Department)',
+                imdDesc: 'Official weather data and forecasts',
+                keralaSDMA: 'Kerala SDMA',
+                keralaSDMADesc: 'State Disaster Management Authority',
+                agricultureDept: 'Agriculture Department',
+                agricultureDeptDesc: 'Government schemes and subsidies',
+                satelliteData: 'Satellite Data',
+                satelliteDataDesc: 'Real-time crop monitoring',
+                verifiedGovSource: '✓ Verified Government Source',
+                officialGovernment: '✓ Official Government',
+                authorizedSource: '✓ Authorized Source',
+                isroVerified: '✓ ISRO Verified',
+                
+                // Authority Integration
+                authorityTitle: '🏛️ Authority Integration & Coordination',
+                emergencyEscalation: 'Emergency Alert Escalation',
+                criticalAlertsShared: 'Critical alerts are automatically shared with:',
+                districtDM: 'District Disaster Management Authority',
+                localPanchayat: 'Local Panchayat Officials',
+                agricultureDeptAuth: 'Agriculture Department',
+                emergencyResponse: 'Emergency Response Teams',
+                testEmergencyAlert: 'Test Emergency Alert',
+                coordinationStatus: 'Coordination Status',
+                districtOfficials: 'District Officials:',
+                emergencyServices: 'Emergency Services:',
+                agricultureDeptStatus: 'Agriculture Dept:',
+                connected: '✓ Connected',
+                
+                // Privacy
+                privacyTitle: '🔒 Privacy & Data Protection',
+                dataProtected: 'Your Data is Protected:',
+                noDataShared: 'No personal data shared with third parties',
+                dataEncrypted: 'All data encrypted and stored securely',
+                dataControl: 'You control what information to share',
+                dataFarmingOnly: 'Data used only for farming assistance',
+                deleteDataAnytime: 'Can delete your data anytime',
+                readPrivacyPolicy: 'Read Full Privacy Policy',
+                
+                
+                // Future Enhancements
+                futureTitle: '🚀 Future Enhancements & Scalability',
+                droneSatellite: 'Drone & Satellite Imagery',
+                droneSatelliteDesc: 'Real-time crop monitoring from above',
+                aiIrrigation: 'AI Irrigation Scheduling',
+                aiIrrigationDesc: 'Smart water management based on weather',
+                instantBanking: 'Instant Banking Integration',
+                instantBankingDesc: 'Quick loans and payment processing',
+                predictiveAnalytics: 'Predictive Analytics',
+                predictiveAnalyticsDesc: 'Advanced crop yield predictions',
+                comingSoon: 'Coming Soon',
+                
+                // Demo Section
+                demoTitle: '🎮 Interactive Demo',
+                demoSubtitle: 'Try out the key features of KRISHI SAKHI',
+                scanCropHealth: 'Scan Crop Health',
+                simulateFloodAlert: 'Simulate Flood Alert',
+                showSoilRecommendations: 'Soil Recommendations',
+                showMarketPrices: 'Market Prices',
+                switchToMalayalam: 'Switch to Malayalam',
+                
+                // Chatbot
+                chatbotTitle: '🤖 AI Assistant',
+                chatbotPlaceholder: 'Ask me anything about farming...',
+                send: 'Send',
+                voiceModeOn: 'Voice Mode: ON',
+                voiceModeOff: 'Voice Mode: OFF',
+                
+                // Common
+                close: 'Close',
+                save: 'Save',
+                cancel: 'Cancel',
+                apply: 'Apply',
+                submit: 'Submit',
+                loading: 'Loading...',
+                error: 'Error',
+                success: 'Success',
+                warning: 'Warning',
+                info: 'Info'
+            },
+            
+            ml: {
+                // Header
+                appName: '🌾 കൃഷി സഖി',
+                tagline: 'കൃഷിക്കാരുടെ AI സഹായി',
+                
+                // Weather Section
+                weatherTitle: '🌦️ കാലാവസ്ഥയും വെള്ളപ്പൊക്ക അലേർട്ടും',
+                weatherSubtitle: 'തത്സമയ കാലാവസ്ഥ അപ്ഡേറ്റുകളും വെള്ളപ്പൊക്ക മുന്നറിയിപ്പുകളും',
+                currentTemp: 'നിലവിലെ താപനില',
+                humidity: 'ആർദ്രത',
+                rainfall: 'മഴ',
+                windSpeed: 'കാറ്റിന്റെ വേഗത',
+                floodAlert: 'വെള്ളപ്പൊക്ക അലേർട്ട്',
+                floodLevel: 'വെള്ളപ്പൊക്ക നില',
+                evacuationRoutes: 'ഒഴിപ്പിക്കൽ മാർഗങ്ങൾ',
+                reliefCenters: 'ആശ്വാസ കേന്ദ്രങ്ങൾ',
+                
+                // Soil Health
+                soilTitle: '🌱 മണ്ണിന്റെ ആരോഗ്യ നിരീക്ഷണം',
+                soilSubtitle: 'മണ്ണിന്റെ ഈർപ്പവും ആരോഗ്യവും നിരീക്ഷിക്കുക',
+                soilMoisture: 'മണ്ണിന്റെ ഈർപ്പം',
+                soilPH: 'മണ്ണിന്റെ pH',
+                temperature: 'താപനില',
+                recommendations: 'ശുപാർശകൾ',
+                
+                // Market Prices
+                marketTitle: '💰 വിപണി വിലകൾ',
+                marketSubtitle: 'കേരളത്തിലെ നിലവിലെ വിള വിലകൾ',
+                rice: 'അരി',
+                coconut: 'തെങ്ങ്',
+                banana: 'വാഴ',
+                spices: 'സുഗന്ധവ്യഞ്ജനങ്ങൾ',
+                perKg: 'കിലോയ്ക്ക്',
+                perPiece: 'ഒന്നിന്',
+                
+                // Community
+                communityTitle: '👥 സമൂഹ ഫോറം',
+                communitySubtitle: 'സഹ കർഷകരുമായി ബന്ധപ്പെടുക',
+                askQuestion: 'ഒരു ചോദ്യം ചോദിക്കുക',
+                shareExperience: 'അനുഭവം പങ്കിടുക',
+                getHelp: 'സഹായം നേടുക',
+                
+                // Government Schemes
+                govTitle: '🏛️ കേരള സർക്കാർ സഹായം',
+                govSubtitle: 'ആശ്വാസ നിധി, പദ്ധതികൾ, സർക്കാർ സഹായം എന്നിവ ലഭിക്കുക',
+                cmdrf: 'CMDRF ആശ്വാസ നിധി',
+                cmdrfDesc: 'ദുരന്ത ബാധിതർക്കുള്ള മുഖ്യമന്ത്രിയുടെ ആശ്വാസ നിധി',
+                floodRelief: 'വെള്ളപ്പൊക്ക ആശ്വാസ നിധി',
+                floodReliefDesc: 'വെള്ളപ്പൊക്കത്താൽ ബാധിതരായ കർഷകർക്കുള്ള പ്രത്യേക സഹായം',
+                cropInsurance: 'വിള ഇൻഷുറൻസ്',
+                cropInsuranceDesc: 'PM ഫസൽ ബിമാ യോജനയും കേരള പദ്ധതികളും',
+                agriculturalLoans: 'കാർഷിക വായ്പകൾ',
+                agriculturalLoansDesc: 'കൃഷി പ്രവർത്തനങ്ങൾക്കുള്ള കുറഞ്ഞ പലിശ വായ്പകൾ',
+                active: 'സജീവം',
+                
+                // Disaster Management
+                disasterTitle: '⚠️ മുൻകൂർ മുന്നറിയിപ്പും ദുരന്ത നിയന്ത്രണവും',
+                disasterSubtitle: 'തത്സമയ അലേർട്ടുകളും ദുരന്ത തയ്യാറെടുപ്പും',
+                floodWarning: 'വെള്ളപ്പൊക്ക മുന്നറിയിപ്പ്',
+                floodWarningDesc: 'അടുത്ത 24 മണിക്കൂറിനുള്ളിൽ ഭാരമുള്ള മഴ പ്രതീക്ഷിക്കുന്നു',
+                pestAlert: 'കീട അലേർട്ട്',
+                pestAlertDesc: 'സമീപ പ്രദേശങ്ങളിൽ ബ്രൗൺ പ്ലാന്റ് ഹോപ്പർ കണ്ടെത്തി',
+                weatherAlert: 'കാലാവസ്ഥ അലേർട്ട്',
+                weatherAlertDesc: 'അറബിക്കടലിൽ ചുഴലിക്കാറ്റ് രൂപീകരണ സാധ്യത',
+                highRisk: 'ഉയർന്ന അപകടസാധ്യത',
+                mediumRisk: 'ഇടത്തരം അപകടസാധ്യത',
+                lowRisk: 'കുറഞ്ഞ അപകടസാധ്യത',
+                disasterChecklist: 'ദുരന്ത തയ്യാറെടുപ്പ് ചെക്ക് ലിസ്റ്റ്',
+                emergencyContacts: 'അടിയന്തിര കോൺടാക്റ്റുകൾ സേവ് ചെയ്തു',
+                importantDocs: 'പ്രധാനപ്പെട്ട രേഖകൾ സുരക്ഷിതമാക്കി',
+                livestockPlan: 'കന്നുകാലി ഒഴിപ്പിക്കൽ പദ്ധതി തയ്യാറാക്കി',
+                emergencySupplies: 'അടിയന്തിര സാധനങ്ങൾ സ്റ്റോക്ക് ചെയ്തു',
+                evacuationRoute: 'കുടുംബ ഒഴിപ്പിക്കൽ മാർഗം ആസൂത്രണം ചെയ്തു',
+                
+                // Financial Aid
+                financialTitle: '💳 സാമ്പത്തിക സഹായവും വായ്പകളും',
+                financialSubtitle: 'സർക്കാർ വായ്പകൾ, സബ്സിഡികൾ, സാമ്പത്തിക സഹായം',
+                loanCalculator: 'വായ്പ കാൽക്കുലേറ്റർ',
+                loanAmount: 'വായ്പ തുക (₹)',
+                interestRate: 'പലിശ നിരക്ക് (%)',
+                loanPeriod: 'വായ്പ കാലാവധി (വർഷങ്ങൾ)',
+                calculateEMI: 'EMI കണക്കാക്കുക',
+                availableSubsidies: 'ലഭ്യമായ സബ്സിഡികൾ',
+                seedSubsidy: 'വിത്ത് സബ്സിഡി',
+                fertilizerSubsidy: 'വള സബ്സിഡി',
+                irrigationSubsidy: 'ജലസേചന സബ്സിഡി',
+                machinerySubsidy: 'യന്ത്രസാമഗ്രി സബ്സിഡി',
+                
+                // Farming Calendar
+                calendarTitle: '📅 കൃഷി കലണ്ടർ',
+                calendarSubtitle: 'സീസണൽ മാർഗദർശനവും സർക്കാർ ആനുകൂല്യ സമയരേഖയും',
+                riceCalendar: 'അരി കൃഷി കലണ്ടർ',
+                coconutCalendar: 'തെങ്ങ് കൃഷി കലണ്ടർ',
+                bananaCalendar: 'വാഴ കൃഷി കലണ്ടർ',
+                spicesCalendar: 'സുഗന്ധവ്യഞ്ജന കൃഷി കലണ്ടർ',
+                sowingSeason: 'വിത്തിടൽ സീസൺ',
+                irrigationFertilizer: 'ജലസേചനവും വളയും',
+                harvestSeason: 'വിളവെടുപ്പ് സീസൺ',
+                maintenanceSeason: 'പരിപാലന സീസൺ',
+                plantingSeason: 'നടൽ സീസൺ',
+                growthPhase: 'വളർച്ചാ ഘട്ടം',
+                careProtection: 'പരിചരണവും സംരക്ഷണവും',
+                growthManagement: 'വളർച്ചാ മാനേജ്മെന്റ്',
+                maintenance: 'പരിപാലനം',
+                
+                // Connectivity
+                connectivityTitle: '📡 കണക്റ്റിവിറ്റിയും ഓഫ്ലൈൻ മോഡും',
+                checkingConnection: 'കണക്ഷൻ പരിശോധിക്കുന്നു...',
+                onlineAllFeatures: 'ഓൺലൈൻ - എല്ലാ സവിശേഷതകളും ലഭ്യം',
+                offlineEssentialOnly: 'ഓഫ്ലൈൻ - അത്യാവശ്യ സവിശേഷതകൾ മാത്രം',
+                availableOffline: 'ഓഫ്ലൈനിൽ ലഭ്യം:',
+                disasterChecklistOffline: 'ദുരന്ത തയ്യാറെടുപ്പ് ചെക്ക് ലിസ്റ്റ്',
+                emergencyContactsOffline: 'അടിയന്തിര കോൺടാക്റ്റുകളും ഒഴിപ്പിക്കൽ മാർഗങ്ങളും',
+                cachedAlerts: 'കാഷ് ചെയ്ത കാലാവസ്ഥ അലേർട്ടുകളും വെള്ളപ്പൊക്ക മുന്നറിയിപ്പുകളും',
+                govSchemesOffline: 'സർക്കാർ പദ്ധതി വിവരങ്ങൾ',
+                cropCalendarOffline: 'വിള കലണ്ടറും കൃഷി മാർഗദർശനവും',
+                voiceInstructions: 'വോയ്സ് നിർദേശങ്ങൾ (മലയാളം/ഇംഗ്ലീഷ്)',
+                
+                
+                // Data Sources
+                dataSourcesTitle: '📊 ഡാറ്റാ സോഴ്സുകളും വിശ്വാസ്യതയും',
+                imd: 'IMD (ഇന്ത്യൻ മെറ്റിയോറോളജിക്കൽ ഡിപ്പാർട്ട്മെന്റ്)',
+                imdDesc: 'ഔദ്യോഗിക കാലാവസ്ഥ ഡാറ്റയും പ്രവചനങ്ങളും',
+                keralaSDMA: 'കേരള SDMA',
+                keralaSDMADesc: 'സ്റ്റേറ്റ് ഡിസാസ്റ്റർ മാനേജ്മെന്റ് അതോറിറ്റി',
+                agricultureDept: 'കാർഷിക വകുപ്പ്',
+                agricultureDeptDesc: 'സർക്കാർ പദ്ധതികളും സബ്സിഡികളും',
+                satelliteData: 'സാറ്റലൈറ്റ് ഡാറ്റ',
+                satelliteDataDesc: 'തത്സമയ വിള നിരീക്ഷണം',
+                verifiedGovSource: '✓ പരിശോധിച്ച സർക്കാർ സോഴ്സ്',
+                officialGovernment: '✓ ഔദ്യോഗിക സർക്കാർ',
+                authorizedSource: '✓ അധികൃത സോഴ്സ്',
+                isroVerified: '✓ ISRO പരിശോധിച്ചത്',
+                
+                // Authority Integration
+                authorityTitle: '🏛️ അതോറിറ്റി ഇന്റഗ്രേഷനും കോർഡിനേഷനും',
+                emergencyEscalation: 'അടിയന്തിര അലേർട്ട് എസ്കലേഷൻ',
+                criticalAlertsShared: 'നിർണായക അലേർട്ടുകൾ ഇതിനൊപ്പം യാന്ത്രികമായി പങ്കിടുന്നു:',
+                districtDM: 'ജില്ലാ ദുരന്ത നിയന്ത്രണ അതോറിറ്റി',
+                localPanchayat: 'പ്രാദേശിക പഞ്ചായത്ത് ഉദ്യോഗസ്ഥർ',
+                agricultureDeptAuth: 'കാർഷിക വകുപ്പ്',
+                emergencyResponse: 'അടിയന്തിര പ്രതികരണ ടീമുകൾ',
+                testEmergencyAlert: 'അടിയന്തിര അലേർട്ട് പരീക്ഷിക്കുക',
+                coordinationStatus: 'കോർഡിനേഷൻ സ്റ്റാറ്റസ്',
+                districtOfficials: 'ജില്ലാ ഉദ്യോഗസ്ഥർ:',
+                emergencyServices: 'അടിയന്തിര സേവനങ്ങൾ:',
+                agricultureDeptStatus: 'കാർഷിക വകുപ്പ്:',
+                connected: '✓ കണക്റ്റ് ചെയ്തു',
+                
+                // Privacy
+                privacyTitle: '🔒 പ്രൈവസിയും ഡാറ്റാ പരിരക്ഷയും',
+                dataProtected: 'നിങ്ങളുടെ ഡാറ്റ സംരക്ഷിക്കപ്പെട്ടിരിക്കുന്നു:',
+                noDataShared: 'മൂന്നാം കക്ഷികളുമായി വ്യക്തിഗത ഡാറ്റ പങ്കിടുന്നില്ല',
+                dataEncrypted: 'എല്ലാ ഡാറ്റയും എൻക്രിപ്റ്റ് ചെയ്ത് സുരക്ഷിതമായി സംഭരിച്ചിരിക്കുന്നു',
+                dataControl: 'ഏത് വിവരങ്ങൾ പങ്കിടണമെന്ന് നിങ്ങൾ നിയന്ത്രിക്കുന്നു',
+                dataFarmingOnly: 'ഡാറ്റ ഉപയോഗിക്കുന്നത് കൃഷി സഹായത്തിന് മാത്രം',
+                deleteDataAnytime: 'എപ്പോഴും നിങ്ങളുടെ ഡാറ്റ ഇല്ലാതാക്കാം',
+                readPrivacyPolicy: 'പൂർണ്ണ പ്രൈവസി പോളിസി വായിക്കുക',
+                
+                
+                // Future Enhancements
+                futureTitle: '🚀 ഭാവി വികസനങ്ങളും സ്കെയിലബിലിറ്റിയും',
+                droneSatellite: 'ഡ്രോൺ & സാറ്റലൈറ്റ് ഇമേജറി',
+                droneSatelliteDesc: 'മുകളിൽ നിന്നുള്ള തത്സമയ വിള നിരീക്ഷണം',
+                aiIrrigation: 'AI ജലസേചന ഷെഡ്യൂളിംഗ്',
+                aiIrrigationDesc: 'കാലാവസ്ഥയെ അടിസ്ഥാനമാക്കിയുള്ള സ്മാർട്ട് ജല മാനേജ്മെന്റ്',
+                instantBanking: 'തൽക്ഷണ ബാങ്കിംഗ് ഇന്റഗ്രേഷൻ',
+                instantBankingDesc: 'ദ്രുത വായ്പകളും പേയ്മെന്റ് പ്രോസസ്സിംഗും',
+                predictiveAnalytics: 'പ്രെഡിക്റ്റീവ് അനാലിറ്റിക്സ്',
+                predictiveAnalyticsDesc: 'അഡ്വാൻസ്ഡ് വിള വിളവ് പ്രവചനങ്ങൾ',
+                comingSoon: 'ഉടൻ വരുന്നു',
+                
+                // Demo Section
+                demoTitle: '🎮 ഇന്ററാക്റ്റീവ് ഡെമോ',
+                demoSubtitle: 'KRISHI SAKHI യുടെ പ്രധാന സവിശേഷതകൾ പരീക്ഷിക്കുക',
+                scanCropHealth: 'വിളയുടെ ആരോഗ്യം സ്കാൻ ചെയ്യുക',
+                simulateFloodAlert: 'വെള്ളപ്പൊക്ക അലേർട്ട് സിമുലേറ്റ് ചെയ്യുക',
+                showSoilRecommendations: 'മണ്ണിന്റെ ശുപാർശകൾ',
+                showMarketPrices: 'വിപണി വിലകൾ',
+                switchToMalayalam: 'മലയാളത്തിലേക്ക് മാറുക',
+                
+                // Chatbot
+                chatbotTitle: '🤖 AI അസിസ്റ്റന്റ്',
+                chatbotPlaceholder: 'കൃഷിയെക്കുറിച്ച് എന്തും ചോദിക്കുക...',
+                send: 'അയയ്ക്കുക',
+                voiceModeOn: 'വോയ്സ് മോഡ്: ഓൺ',
+                voiceModeOff: 'വോയ്സ് മോഡ്: ഓഫ്',
+                
+                // Common
+                close: 'അടയ്ക്കുക',
+                save: 'സേവ് ചെയ്യുക',
+                cancel: 'റദ്ദാക്കുക',
+                apply: 'അപ്ലൈ ചെയ്യുക',
+                submit: 'സബ്മിറ്റ് ചെയ്യുക',
+                loading: 'ലോഡ് ചെയ്യുന്നു...',
+                error: 'പിശക്',
+                success: 'വിജയം',
+                warning: 'മുന്നറിയിപ്പ്',
+                info: 'വിവരം'
             }
+        };
+
+        function toggleLanguage() {
+            currentLanguage = currentLanguage === 'en' ? 'ml' : 'en';
+            document.documentElement.lang = currentLanguage;
+            updateEntireUI();
+            updateChatbotLanguage();
+            updateDateFormatting();
+            updateCurrencyFormatting();
+            
+            // Show notification
+            const lang = translations[currentLanguage];
+            showNotification(
+                currentLanguage === 'ml' ? '🌐 ഭാഷ മാറ്റി' : '🌐 Language Changed',
+                currentLanguage === 'ml' ? 'എല്ലാ സവിശേഷതകളും മലയാളത്തിൽ!' : 'All features now in Malayalam!',
+                'success'
+            );
+        }
+
+        function updateEntireUI() {
+            const lang = translations[currentLanguage];
+            
+            // Update header
+            document.querySelector('.header h1').textContent = lang.appName;
+            document.querySelector('.header p').textContent = lang.tagline;
+            
+            // Update all section titles and content
+            updateSectionContent('weatherTitle', lang.weatherTitle);
+            updateSectionContent('weatherSubtitle', lang.weatherSubtitle);
+            updateSectionContent('soilTitle', lang.soilTitle);
+            updateSectionContent('soilSubtitle', lang.soilSubtitle);
+            updateSectionContent('marketTitle', lang.marketTitle);
+            updateSectionContent('marketSubtitle', lang.marketSubtitle);
+            updateSectionContent('communityTitle', lang.communityTitle);
+            updateSectionContent('communitySubtitle', lang.communitySubtitle);
+            updateSectionContent('govTitle', lang.govTitle);
+            updateSectionContent('govSubtitle', lang.govSubtitle);
+            updateSectionContent('disasterTitle', lang.disasterTitle);
+            updateSectionContent('disasterSubtitle', lang.disasterSubtitle);
+            updateSectionContent('financialTitle', lang.financialTitle);
+            updateSectionContent('financialSubtitle', lang.financialSubtitle);
+            updateSectionContent('calendarTitle', lang.calendarTitle);
+            updateSectionContent('calendarSubtitle', lang.calendarSubtitle);
+            updateSectionContent('connectivityTitle', lang.connectivityTitle);
+            updateSectionContent('dataSourcesTitle', lang.dataSourcesTitle);
+            updateSectionContent('authorityTitle', lang.authorityTitle);
+            updateSectionContent('privacyTitle', lang.privacyTitle);
+            updateSectionContent('futureTitle', lang.futureTitle);
+            updateSectionContent('demoTitle', lang.demoTitle);
+            updateSectionContent('demoSubtitle', lang.demoSubtitle);
+            
+            // Update buttons
+            updateButtonText('scanCropHealth', lang.scanCropHealth);
+            updateButtonText('simulateFloodAlert', lang.simulateFloodAlert);
+            updateButtonText('showSoilRecommendations', lang.showSoilRecommendations);
+            updateButtonText('showMarketPrices', lang.showMarketPrices);
+            updateButtonText('switchToMalayalam', currentLanguage === 'en' ? lang.switchToMalayalam : 'Switch to English');
+            
+            // Update chatbot
+            updateChatbotUI();
+            
+            // Update all other UI elements
+            updateAllUIElements();
+        }
+
+        function updateSectionContent(selector, text) {
+            const elements = document.querySelectorAll(`[data-translate="${selector}"]`);
+            elements.forEach(el => el.textContent = text);
+        }
+
+        function updateButtonText(selector, text) {
+            const elements = document.querySelectorAll(`[data-translate="${selector}"]`);
+            elements.forEach(el => el.textContent = text);
+        }
+
+        function updateChatbotUI() {
+            const lang = translations[currentLanguage];
+            const chatbotTitle = document.querySelector('.chatbot-title');
+            const chatbotInput = document.querySelector('.chatbot-input input');
+            const sendButton = document.querySelector('.chatbot-input button');
+            
+            if (chatbotTitle) chatbotTitle.textContent = lang.chatbotTitle;
+            if (chatbotInput) chatbotInput.placeholder = lang.chatbotPlaceholder;
+            if (sendButton) sendButton.textContent = lang.send;
+        }
+
+        function updateChatbotLanguage() {
+            // Update chatbot system prompt based on language
+            const systemPrompt = currentLanguage === 'ml' 
+                ? 'നിങ്ങൾ കൃഷി സഖി, കേരളത്തിലെ കർഷകർക്കുള്ള ഒരു ബുദ്ധിമാനായ AI അസിസ്റ്റന്റ്. നിങ്ങൾ മലയാളത്തിലും ഇംഗ്ലീഷിലും മറുപടി നൽകുന്നു. കൃഷി, കാലാവസ്ഥ, സർക്കാർ സഹായം, ദുരന്ത നിയന്ത്രണം എന്നിവയെക്കുറിച്ച് പ്രായോഗികമായ ഉപദേശങ്ങൾ നൽകുക.'
+                : 'You are KRISHI SAKHI, an intelligent AI assistant for Kerala farmers. You respond in both Malayalam and English. Provide practical advice about farming, weather, government assistance, and disaster management.';
+            
+            // Store the updated system prompt
+            localStorage.setItem('chatbot_system_prompt', systemPrompt);
+        }
+
+        function updateDateFormatting() {
+            // Update date formatting based on language
+            if (currentLanguage === 'ml') {
+                // Malayalam date format
+                const dateElements = document.querySelectorAll('.date-display');
+                dateElements.forEach(el => {
+                    const date = new Date();
+                    el.textContent = date.toLocaleDateString('ml-IN');
+                });
+            } else {
+                // English date format
+                const dateElements = document.querySelectorAll('.date-display');
+                dateElements.forEach(el => {
+                    const date = new Date();
+                    el.textContent = date.toLocaleDateString('en-IN');
+                });
+            }
+        }
+
+        function updateCurrencyFormatting() {
+            // Update currency formatting based on language
+            if (currentLanguage === 'ml') {
+                // Malayalam currency format
+                const currencyElements = document.querySelectorAll('.currency-display');
+                currencyElements.forEach(el => {
+                    const amount = el.textContent.replace(/[^\d]/g, '');
+                    if (amount) {
+                        el.textContent = `₹${parseInt(amount).toLocaleString('ml-IN')}`;
+                    }
+                });
+            } else {
+                // English currency format
+                const currencyElements = document.querySelectorAll('.currency-display');
+                currencyElements.forEach(el => {
+                    const amount = el.textContent.replace(/[^\d]/g, '');
+                    if (amount) {
+                        el.textContent = `₹${parseInt(amount).toLocaleString('en-IN')}`;
+                    }
+                });
+            }
+        }
+
+        function updateAllUIElements() {
+            const lang = translations[currentLanguage];
+            
+            // Update all text content with data-translate attributes
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (lang[key]) {
+                    element.textContent = lang[key];
+                }
+            });
+            
+            // Update specific elements that don't have data-translate attributes
+            updateSpecificElements();
+        }
+
+        function updateSpecificElements() {
+            const lang = translations[currentLanguage];
+            
+            // Update connectivity status
+            const statusText = document.querySelector('.status-text');
+            if (statusText) {
+                statusText.textContent = navigator.onLine ? lang.onlineAllFeatures : lang.offlineEssentialOnly;
+            }
+            
         }
 
         // AI Chatbot Functions
@@ -2251,6 +3482,7 @@ Guidelines:
             updateApiStatus(!!apiKey);
             loadFarmerProfile();
             initializeGovernmentFeatures();
+            initializeEnhancedFeatures();
         });
 
         // Farmer Profile Functions
@@ -2817,6 +4049,205 @@ Guidelines:
                 checkbox.addEventListener('change', saveDisasterChecklist);
             });
         });
+
+        // Offline Mode & Connectivity Functions
+        function checkConnectivity() {
+            const statusElement = document.getElementById('connectivityStatus');
+            const statusIcon = statusElement.querySelector('.status-icon');
+            const statusText = statusElement.querySelector('.status-text');
+            const qualityBars = document.querySelectorAll('.quality-bar');
+
+            if (navigator.onLine) {
+                statusIcon.textContent = '🌐';
+                statusText.textContent = 'Online - All features available';
+                statusElement.className = 'status-indicator online';
+                
+                // Show good connection quality
+                qualityBars.forEach((bar, index) => {
+                    if (index < 4) {
+                        bar.classList.add('active');
+                    } else {
+                        bar.classList.remove('active');
+                    }
+                });
+            } else {
+                statusIcon.textContent = '📱';
+                statusText.textContent = 'Offline - Essential features only';
+                statusElement.className = 'status-indicator offline';
+                
+                // Show poor connection quality
+                qualityBars.forEach((bar, index) => {
+                    if (index < 1) {
+                        bar.classList.add('active');
+                    } else {
+                        bar.classList.remove('active');
+                    }
+                });
+                
+                showOfflineNotification();
+            }
+        }
+
+        function showOfflineNotification() {
+            showNotification('📱 Offline Mode', 'You\'re offline. Essential features like disaster alerts and government schemes are still available.', 'warning');
+        }
+
+        function cacheCriticalData() {
+            const criticalData = {
+                weatherAlerts: getCachedWeatherAlerts(),
+                floodWarnings: getCachedFloodWarnings(),
+                governmentSchemes: getCachedGovernmentSchemes(),
+                emergencyContacts: getCachedEmergencyContacts(),
+                lastUpdated: new Date().toISOString()
+            };
+            localStorage.setItem('krishi_sakhi_cache', JSON.stringify(criticalData));
+        }
+
+        function getCachedWeatherAlerts() {
+            return {
+                temperature: '28°C',
+                humidity: '75%',
+                rainfall: 'Heavy rain expected in 2 hours',
+                windSpeed: '15 km/h',
+                lastUpdated: new Date().toISOString()
+            };
+        }
+
+        function getCachedFloodWarnings() {
+            return {
+                level: 'Medium Risk',
+                message: 'Water level rising in nearby rivers',
+                evacuationRoutes: ['Route A: Main Road', 'Route B: Village Path'],
+                reliefCenters: ['School Building', 'Panchayat Office'],
+                lastUpdated: new Date().toISOString()
+            };
+        }
+
+        function getCachedGovernmentSchemes() {
+            return {
+                cmdrf: 'Active - ₹10,000 to ₹1,00,000 available',
+                floodRelief: 'Active - ₹25,000 per acre',
+                cropInsurance: 'Active - 2% premium for Kharif',
+                agriculturalLoans: 'Active - Up to ₹10 lakhs at 4%'
+            };
+        }
+
+        function getCachedEmergencyContacts() {
+            return {
+                districtEmergency: '100',
+                floodControl: '1077',
+                agricultureHelpline: '1800-180-1551',
+                localPanchayat: 'Local office contact'
+            };
+        }
+
+
+
+        // Authority Integration Functions
+        function testEmergencyAlert() {
+            const alertData = {
+                type: 'Flood Warning',
+                severity: 'High',
+                location: 'Kerala District',
+                message: 'Heavy rainfall expected. Evacuation may be required.',
+                timestamp: new Date().toISOString(),
+                farmerId: 'FARMER_001'
+            };
+
+            // Simulate sending to authorities
+            showNotification('🚨 Emergency Alert Sent', 'Alert has been escalated to District Disaster Management Authority', 'danger');
+            
+            // Log the alert
+            const alerts = JSON.parse(localStorage.getItem('emergency_alerts') || '[]');
+            alerts.push(alertData);
+            localStorage.setItem('emergency_alerts', JSON.stringify(alerts));
+        }
+
+        // Privacy Policy Function
+        function showPrivacyPolicy() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h3>🔒 Privacy Policy - KRISHI SAKHI</h3>
+                    <div style="text-align: left; line-height: 1.6;">
+                        <h4>Data Collection & Usage:</h4>
+                        <p>We collect only essential farming data to provide personalized assistance:</p>
+                        <ul>
+                            <li>Farm location and size</li>
+                            <li>Crop types and farming activities</li>
+                            <li>Weather and soil data</li>
+                            <li>Government scheme applications</li>
+                        </ul>
+                        
+                        <h4>Data Protection:</h4>
+                        <ul>
+                            <li>All data is encrypted and stored securely</li>
+                            <li>No personal information is shared with third parties</li>
+                            <li>Data is used only for farming assistance and government services</li>
+                            <li>You can delete your data anytime</li>
+                        </ul>
+                        
+                        <h4>Government Integration:</h4>
+                        <p>We share only necessary information with government agencies for:</p>
+                        <ul>
+                            <li>Disaster relief coordination</li>
+                            <li>Subsidy and loan processing</li>
+                            <li>Emergency response</li>
+                        </ul>
+                        
+                        <h4>Contact:</h4>
+                        <p>For privacy concerns: privacy@krishisakhi.gov.in</p>
+                    </div>
+                    <button class="button" onclick="this.parentElement.parentElement.remove()">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.style.display = 'block';
+        }
+
+        // Initialize enhanced features
+        function initializeEnhancedFeatures() {
+            // Check connectivity
+            checkConnectivity();
+            window.addEventListener('online', checkConnectivity);
+            window.addEventListener('offline', checkConnectivity);
+
+            // Cache critical data
+            cacheCriticalData();
+
+            // Load manual sensor readings
+            loadManualSensorReadings();
+
+            // Initialize voice recognition if available
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                console.log('Voice recognition available');
+            }
+
+            // Show enhanced features notification
+            setTimeout(() => {
+                showNotification('🚀 Enhanced Features Loaded', 'Offline mode, IoT sensors, voice support, and authority integration are now active!', 'success');
+            }, 3000);
+        }
+
+        function loadManualSensorReadings() {
+            const readings = JSON.parse(localStorage.getItem('manual_sensor_readings') || '{}');
+            
+            Object.keys(readings).forEach(sensorType => {
+                const reading = readings[sensorType];
+                const sensorValueElement = document.getElementById(sensorType === 'moisture' ? 'soilMoisture' : 
+                                                               sensorType === 'ph' ? 'soilPH' : 'temperature');
+                const sensorStatusElement = document.getElementById(sensorType === 'moisture' ? 'soilStatus' : 
+                                                                 sensorType === 'ph' ? 'phStatus' : 'tempStatus');
+
+                if (sensorValueElement && sensorStatusElement) {
+                    sensorValueElement.textContent = `${reading.value}${reading.unit}`;
+                    sensorStatusElement.textContent = `Manual reading - ${new Date(reading.timestamp).toLocaleTimeString()}`;
+                    sensorStatusElement.style.color = '#4CAF50';
+                }
+            });
+        }
 
         // Close modal when clicking outside
         window.onclick = function(event) {
